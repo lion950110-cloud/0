@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>冷凍空調核心原理：蒸氣壓縮循環入門</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif; }
+    body { background: #0f172a; color: #f8fafc; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    .progress-bar { height: 6px; background: #1e293b; width: 100%; }
+    .progress-fill { height: 100%; background: #38bdf8; width: 20%; transition: width 0.3s ease; }
+    .slide-container { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem; }
+    .slide { display: none; max-width: 900px; width: 100%; background: #1e293b; border-radius: 16px; padding: 3rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.5); border: 1px solid #334155; animation: fadeIn 0.4s ease; }
+    .slide.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .tag { display: inline-block; background: #0284c7; color: #e0f2fe; padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: bold; margin-bottom: 1rem; }
+    h1 { font-size: 2.5rem; color: #38bdf8; margin-bottom: 1rem; }
+    h2 { font-size: 2rem; color: #38bdf8; margin-bottom: 1.5rem; border-bottom: 2px solid #334155; padding-bottom: 0.5rem; }
+    p, li { font-size: 1.15rem; line-height: 1.8; color: #cbd5e1; margin-bottom: 0.8rem; }
+    ul { padding-left: 1.5rem; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem; }
+    .card { background: #0f172a; padding: 1.5rem; border-radius: 12px; border-left: 4px solid #38bdf8; }
+    .card h3 { color: #7dd3fc; margin-bottom: 0.5rem; font-size: 1.25rem; }
+    .source-box { margin-top: 2rem; padding-top: 1rem; border-top: 1px dashed #475569; font-size: 0.9rem; color: #94a3b8; }
+    .controls { display: flex; justify-content: space-between; align-items: center; padding: 1rem 3rem; background: #020617; border-top: 1px solid #1e293b; }
+    button { background: #0284c7; color: white; border: none; padding: 10px 24px; border-radius: 8px; font-size: 1rem; cursor: pointer; font-weight: bold; transition: background 0.2s; }
+    button:hover { background: #0369a1; }
+    button:disabled { background: #334155; cursor: not-allowed; color: #64748b; }
+  </style>
+</head>
+<body>
+  <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+  <div class="slide-container">
+    <!-- Slide 1 -->
+    <div class="slide active">
+      <span class="tag">LLM Wiki 教學簡報</span>
+      <h1>冷凍空調核心原理：<br>蒸氣壓縮循環入門</h1>
+      <p>帶你從物理基礎、四大元件到能效指標，看懂空調如何「搬運熱量」。</p>
+      <p style="margin-top: 2rem; color: #94a3b8;">💡 操作提示：可使用鍵盤左右方向鍵（← / →）或下方按鈕切換投影片</p>
+      <div class="source-box">📚 Wiki 資料來源：LLM Wiki 總覽筆記（冷凍空調核心原理）</div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide">
+      <span class="tag">01 / 冷凍的物理基礎</span>
+      <h2>「冷」的本質不是製造冷氣，而是移走熱量</h2>
+      <ul>
+        <li><strong>熱量搬運機：</strong>冷氣將特定空間內的熱量吸收並轉移排放至室外環境中。</li>
+        <li><strong>氣體壓縮與膨脹法則：</strong>氣體受加壓壓縮時溫度與壓力會升高；降壓膨脹時溫度則會降低。</li>
+        <li><strong>相變化潛熱交換：</strong>低沸點冷媒在液態與氣態轉換（沸騰蒸發吸熱、凝結液化放熱）時，能轉移大量潛熱能量。</li>
+      </ul>
+      <div class="source-box">📚 Wiki 資料來源：Wiki 筆記章節一（入門核心觀念：冷凍的物理基礎）</div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide">
+      <span class="tag">02 / 四大核心元件（加壓與排熱）</span>
+      <h2>壓縮機與冷凝器：系統動力與散熱端</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. 壓縮機（系統心臟）</h3>
+          <p>吸入來自蒸發器的低壓低溫氣態冷媒，加壓成為<strong>高壓高溫氣體</strong>並驅動整套系統循環（常見型式：往復式、螺旋式、離心式、渦卷式）。</p>
+        </div>
+        <div class="card">
+          <h3>2. 冷凝器（散熱設備）</h3>
+          <p>高壓高溫氣態冷媒透過空氣（氣冷式）或冷卻水（水冷式）帶走熱量，凝結相變為<strong>高壓常溫的過冷液態冷媒</strong>。</p>
+        </div>
+      </div>
+      <div class="source-box">📚 Wiki 資料來源：Wiki 筆記章節二（冷凍循環四大核心元件：壓縮機、冷凝器）</div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide">
+      <span class="tag">03 / 四大核心元件（降壓與吸熱）</span>
+      <h2>膨脹閥與蒸發器：節流降壓與製冷端</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>3. 膨脹閥／節流閥（流量與壓力控制）</h3>
+          <p>將高壓液態冷媒節流降壓與限流，瞬間減壓降溫成<strong>低壓低溫的濕蒸氣（氣液混合物）</strong>，並維持系統高低壓差。</p>
+        </div>
+        <div class="card">
+          <h3>4. 蒸發器（熱量吸收端）</h3>
+          <p>低壓低溫冷媒在低壓下吸收室內空氣或冰水的熱量而<strong>沸騰汽化</strong>，使周圍環境溫度下降達到冷卻效果。</p>
+        </div>
+      </div>
+      <div class="source-box">📚 Wiki 資料來源：Wiki 筆記章節二＆三（四大核心元件與蒸氣壓縮循環四大階段）</div>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slide">
+      <span class="tag">04 / 系統效能評估指標</span>
+      <h2>看懂性能係數（COP）與關鍵影響因素</h2>
+      <ul>
+        <li><strong>物理意義與公式：</strong><code>製冷 COP = 蒸發器吸收熱量 (kW) ÷ 壓縮機輸入功率 (kW)</code>。因為系統是「搬運熱量」而非創造能量，COP 數值通常大於 1。</li>
+        <li><strong>溫度與維護影響：</strong>冷凝溫度越低、蒸發溫度越高，COP 越優秀（冷凝溫度每升高 1°C，實際 COP 約下降 2–3%）；冷凝器銅管結垢會導致散熱不良並急遽降低 COP。</li>
+      </ul>
+      <div class="source-box">📚 Wiki 資料來源：Wiki 筆記章節四（系統效能評估指標：性能係數 COP）</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="prevBtn" onclick="changeSlide(-1)" disabled>← 上一頁</button>
+    <span id="pageIndicator">1 / 5</span>
+    <button id="nextBtn" onclick="changeSlide(1)">下一頁 →</button>
+  </div>
+
+  <script>
+    let current = 0;
+    const slides = document.querySelectorAll('.slide');
+    const progress = document.getElementById('progress');
+    const indicator = document.getElementById('pageIndicator');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function updateUI() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      progress.style.width = `${((current + 1) / slides.length) * 100}%`;
+      indicator.textContent = `${current + 1} / ${slides.length}`;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+    }
+
+    function changeSlide(dir) {
+      current = Math.max(0, Math.min(slides.length - 1, current + dir));
+      updateUI();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+  </script>
+</body>
+</html>
